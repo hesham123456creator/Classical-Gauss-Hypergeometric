@@ -1,0 +1,58 @@
+# Classical Gauss Hypergeometric Function
+
+## Project Scope
+
+A systematic mathematical study of the classical Gauss hypergeometric function
+\[
+{}_2F_1(a,b;c;z).
+\]
+
+This project focuses first on the classical theory. Generalizations, including
+the \(k\)-hypergeometric function, will be considered only after establishing
+the classical foundations.
+
+## Research Roadmap
+
+1. Gamma and Beta functions.
+2. Definition and convergence of the Gauss hypergeometric series.
+3. Special cases and elementary representations.
+4. Euler's integral representation.
+5. Pfaff's and Euler's transformations.
+6. Hypergeometric differential equation.
+7. Analytic continuation and singular points.
+8. Applications, inequalities, and further research.
+
+## Methodology
+
+- Derive mathematical identities analytically.
+- Verify suitable results using high-precision numerical computation.
+- Include relevant graphs and visualizations.
+- Document assumptions, parameter restrictions, and proofs.
+- Distinguish established results from original derivations.
+
+## References
+
+1. NIST Digital Library of Mathematical Functions, Chapter 15:
+   https://dlmf.nist.gov/15
+2. Andrews, G. E., Askey, R., and Roy, R. (1999).
+   *Special Functions*. Cambridge University Press.
+3. Erdélyi, A. et al. (1953).
+   *Higher Transcendental Functions*, Vol. I. McGraw-Hill.
+4. Temme, N. M. (1996).
+   *Special Functions: An Introduction to the Classical Functions of Mathematical Physics*. Wiley.
+5. Abramowitz, M. and Stegun, I. A. (1964).
+   *Handbook of Mathematical Functions*. National Bureau of Standards.
+
+The NIST DLMF is the principal reference for this project.
+
+## Project Status
+
+Initial study completed:
+- Gamma function recurrence.
+- Beta-Gamma relationship.
+- Gauss hypergeometric series.
+- Euler's integral representation.
+- Basic special cases.
+- Pfaff's transformation.
+
+Next topic: Euler's transformation.
