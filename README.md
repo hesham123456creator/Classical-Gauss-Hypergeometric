@@ -47,17 +47,57 @@ The NIST DLMF is the principal reference for this project.
 
 ## Project Status
 
-Initial study completed:
+### Completed Foundations
+
 - Gamma function recurrence.
 - Beta-Gamma relationship.
 - Gauss hypergeometric series.
 - Euler's integral representation.
 - Basic special cases.
 - Pfaff's transformation.
-- Euler's transformation:
-  - Analytical proof using Euler's integral representation.
-  - 80-digit numerical verification.
-  - Graphical verification over \(0\leq z\leq0.9\).
-  - Numerical residual: \(1.26506375318766\times10^{-80}\).
 
-Next topic: Hypergeometric differential equation.
+### Completed Transformation: Euler's Transformation
+
+\[
+{}_2F_1(a,b;c;z)
+=
+(1-z)^{c-a-b}
+{}_2F_1(c-a,c-b;c;z).
+\]
+
+- Analytical proof using Euler's integral representation.
+- 80-digit numerical verification.
+- Graphical verification over \(0\leq z\leq0.9\).
+- Numerical residual:
+  \(1.26506375318766\times10^{-80}\).
+
+### Completed Topic: Gauss Hypergeometric Differential Equation
+
+The function
+
+\[
+y(z)={}_2F_1(a,b;c;z)
+\]
+
+satisfies
+
+\[
+z(1-z)y''(z)
++[c-(a+b+1)z]y'(z)-aby(z)=0.
+\]
+
+- Analytical proof using the power-series coefficient recurrence.
+- High-precision numerical verification with 80 decimal digits.
+- Five test points for \(a=1,\ b=2,\ c=4\).
+- Maximum residual in the independent series-based verification:
+  approximately \(6.0408\times10^{-75}\).
+- Graphical verification of the function, its first two derivatives,
+  and the differential-equation residual.
+- Maximum plotted residual:
+  \(8.43375835458\times10^{-81}\).
+- Both numerical checks satisfy the prescribed tolerance.
+
+### Next Topic
+
+Analytic continuation and the singular points of the
+Gauss hypergeometric differential equation.
