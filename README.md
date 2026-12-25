@@ -54,5 +54,10 @@ Initial study completed:
 - Euler's integral representation.
 - Basic special cases.
 - Pfaff's transformation.
+- Euler's transformation:
+  - Analytical proof using Euler's integral representation.
+  - 80-digit numerical verification.
+  - Graphical verification over \(0\leq z\leq0.9\).
+  - Numerical residual: \(1.26506375318766\times10^{-80}\).
 
-Next topic: Euler's transformation.
+Next topic: Hypergeometric differential equation.
