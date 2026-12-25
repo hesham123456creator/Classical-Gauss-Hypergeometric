@@ -146,6 +146,60 @@ y(z)=C_1{}_2F_1(1,2;4;z)
 Detailed derivations and verification results are available in:
 `documentation/frobenius_solutions_verification.md`.
 
+### Completed Topic: Analytic Continuation and Local Behavior near \(z=1\)
+
+For \(a=1,\ b=2,\ c=4\), derived the exact representation
+
+\[
+{}_2F_1(1,2;4;z)
+=
+\frac{3(2-z)}{z^2}
++\frac{6(1-z)}{z^3}\ln(1-z),
+\qquad 0<z<1.
+\]
+
+- Introduced \(x=1-z\) and transformed the differential equation.
+- Derived the indicial equation at \(z=1\), with roots \(r=0,1\).
+- Identified the resonance and the necessity of a logarithmic local solution.
+- Derived the exact representation independently using Euler's integral.
+- Established the finite limiting value:
+
+\[
+\lim_{z\to1^-}{}_2F_1(1,2;4;z)=3.
+\]
+
+- Derived the derivative asymptotic expansion:
+
+\[
+F'(1-x)
+=
+-6\ln x-15-36x\ln x-48x
++O(x^2|\ln x|).
+\]
+
+- Established that \(F'(z)\to+\infty\) as \(z\to1^-\).
+- Derived and numerically investigated the corrected asymptotic limit:
+
+\[
+\lim_{x\to0^+}
+\left[
+\frac{F'(1-x)+6\ln x+15}{x\ln x}
++\frac{48}{\ln x}
+\right]=-36.
+\]
+
+**Numerical verification:**
+
+- Used mpmath with 100 decimal digits of precision.
+- Verified the exact representation with maximum absolute error approximately \(2.8575\times10^{-101}\).
+- Verified the differential equation with maximum residual approximately \(2.4746\times10^{-98}\).
+- Confirmed the derivative asymptotic behavior and corrected limit numerically.
+- Generated two figures illustrating the local behavior and sharp derivative asymptotic limit.
+
+Detailed derivations and verification results are available in:
+
+`documentation/analytic_continuation_verification.md`.
+
 ### Next Topic
 
-Analytic continuation and the behavior of the Gauss hypergeometric function near its singular points.
+Further study of analytic continuation, connection formulas, and local behavior near the other singular points of the Gauss hypergeometric equation.
