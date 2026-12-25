@@ -97,7 +97,55 @@ z(1-z)y''(z)
   \(8.43375835458\times10^{-81}\).
 - Both numerical checks satisfy the prescribed tolerance.
 
+### Completed Topic: Frobenius Solutions and the Wronskian
+
+For the parameter values \(a=1,\ b=2,\ c=4\), the differential equation becomes
+
+\[
+z(1-z)y''+4(1-z)y'-2y=0.
+\]
+
+- Classified the singular points \(z=0,1,\infty\) as regular singular points.
+- Derived the indicial equation at \(z=0\), obtaining the roots \(r=0,-3\).
+- Derived the Frobenius recurrence relation.
+- Constructed two linearly independent solutions:
+
+\[
+y_1(z)={}_2F_1(1,2;4;z),
+\qquad
+y_2(z)=\frac{1-z}{z^3}.
+\]
+
+- Verified the second solution directly by substitution.
+- Derived the Wronskian analytically using Abel's identity:
+
+\[
+W(y_1,y_2)(z)=-\frac{3}{z^4}.
+\]
+
+- Established the general solution:
+
+\[
+y(z)=C_1{}_2F_1(1,2;4;z)
++C_2\frac{1-z}{z^3}.
+\]
+
+**Numerical verification:**
+
+- Used mpmath with 80 decimal digits of precision.
+- Tested both differential-equation residuals at nine points in \(0.1\leq z\leq0.9\).
+- Maximum residual for \(y_1\):
+  \(8.4337583545844185795\times10^{-81}\).
+- Maximum residual for \(y_2\):
+  \(1.4033773902028472516\times10^{-76}\).
+- Maximum Wronskian error:
+  \(2.1590421387736111563\times10^{-78}\).
+- All numerical checks passed the prescribed tolerance of \(10^{-70}\).
+- Generated three figures showing the independent solutions, the Wronskian comparison, and the Wronskian error.
+
+Detailed derivations and verification results are available in:
+`documentation/frobenius_solutions_verification.md`.
+
 ### Next Topic
 
-Analytic continuation and the singular points of the
-Gauss hypergeometric differential equation.
+Analytic continuation and the behavior of the Gauss hypergeometric function near its singular points.
