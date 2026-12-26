@@ -96,10 +96,10 @@ plt.close(fig)
 
 
 # --------------------------------------------------
-# Figure 3: Numerical Wronskian verification
+# Figure 3: Signed Wronskian and absolute error
 # --------------------------------------------------
 
-# Evaluate the analytical derivatives numerically
+# Analytical derivatives
 dy1_dz = (3 - 2*z) / z**4
 
 dy2_dz = (
@@ -108,35 +108,56 @@ dy2_dz = (
     + (4*z - 6) * np.log(z - 1) / z**4
 )
 
-# Numerical Wronskian
+# Numerical and theoretical Wronskians
 W_numerical = u1 * dy2_dz - dy1_dz * u2
-
-# Theoretical Wronskian
 W_theoretical = -1 / z**4
 
-# Plot numerical and theoretical magnitudes
-fig, ax = plt.subplots(figsize=(10, 6))
+# Absolute numerical error
+absolute_error = np.abs(W_numerical - W_theoretical)
 
-ax.loglog(
+# Two-panel figure
+fig, (ax1, ax2) = plt.subplots(
+    2, 1,
+    figsize=(10, 9),
+    sharex=True,
+    gridspec_kw={"height_ratios": [2, 1]}
+)
+
+# Panel 1: Signed Wronskian
+ax1.plot(
     z,
-    np.abs(W_numerical),
-    label="Numerically computed |W(z)|",
+    W_numerical,
+    label=r"Numerical $W(y_1,y_2)$",
     linewidth=2
 )
 
-ax.loglog(
+ax1.plot(
     z,
-    np.abs(W_theoretical),
-    linestyle="--",
-    label=r"Theoretical $1/z^4$",
-    linewidth=1.5
+    W_theoretical,
+    "--",
+    label=r"Theoretical $-1/z^4$",
+    linewidth=1.8
 )
 
-ax.set_title("Numerical Verification of the Wronskian")
-ax.set_xlabel(r"$z$")
-ax.set_ylabel(r"$|W(y_1,y_2)|$")
-ax.grid(True, which="both", alpha=0.3)
-ax.legend()
+ax1.set_title("Signed Wronskian Verification")
+ax1.set_ylabel(r"$W(y_1,y_2)$")
+ax1.grid(True, alpha=0.3)
+ax1.legend()
+
+# Panel 2: Absolute error
+ax2.semilogy(
+    z,
+    absolute_error,
+    linewidth=1.8,
+    label="Absolute error"
+)
+
+ax2.set_xlabel(r"$z$")
+ax2.set_ylabel("Absolute error")
+ax2.set_title("Numerical Error")
+ax2.grid(True, which="both", alpha=0.3)
+ax2.legend()
+
 fig.tight_layout()
 
 fig.savefig(
@@ -145,9 +166,7 @@ fig.savefig(
 )
 plt.close(fig)
 
-# Numerical error
-absolute_error = np.abs(W_numerical - W_theoretical)
-
+# Numerical verification summary
 print("\nWRONSKIAN NUMERICAL VERIFICATION")
 print(f"Maximum absolute error: {np.max(absolute_error):.6e}")
 print(f"Mean absolute error:    {np.mean(absolute_error):.6e}")

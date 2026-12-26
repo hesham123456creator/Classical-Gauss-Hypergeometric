@@ -1,4 +1,3 @@
-
 # Chapter 5 — Symbolic Verification of the Second Solution at Infinity
 
 ## 1. Objective
@@ -35,7 +34,7 @@ y_2(z)=
 }
 \]
 
-For the real logarithm, we take \(z>1\). For complex arguments, a consistent logarithm branch is understood.
+For real arguments, we take \(z>1\). For complex arguments, a consistent branch of the logarithm is understood on the chosen domain.
 
 ## 3. Verification method
 
@@ -67,7 +66,7 @@ W(y_1,y_2)
 y_1y_2'-y_2y_1'.
 \]
 
-The expected identity was
+The expected identity is
 
 \[
 W(y_1,y_2)=-\frac1{z^4}.
@@ -138,16 +137,21 @@ y_2(z)=
 
 are exact solutions of the differential equation on their common domain.
 
-Since
+Their Wronskian is
 
 \[
-W(y_1,y_2)=-\frac1{z^4}\ne0
-\qquad (z\ne0),
+W(y_1,y_2)=-\frac1{z^4}.
 \]
 
-they are linearly independent.
+In particular,
 
-Consequently, they form a fundamental system of solutions on any connected domain avoiding the singularities and logarithmic branch cut.
+\[
+W(y_1,y_2)\ne0\qquad(z>1).
+\]
+
+Consequently, the two solutions form a fundamental system on the real interval \(z>1\).
+
+For complex arguments, the corresponding conclusion holds on a connected domain where the chosen logarithm branch is analytic and the differential equation is nonsingular.
 
 ## 7. Reproducibility
 
@@ -170,6 +174,57 @@ The script returned:
 
 `OVERALL RESULT: PASS`
 
-## 8. Next stage
+## 8. Supporting numerical and graphical investigations
 
-The next stage is an independent high-precision numerical verification using mpmath, followed by graphical representations of the two solutions and their Wronskian.
+The independent high-precision numerical verification is documented in:
+
+`documentation/chapter5/second_solution_high_precision_verification.md`
+
+It uses mpmath with 100 decimal digits of working precision and checks the differential equation residuals and Wronskian identity at seven test points.
+
+The graphical investigation is implemented in:
+
+`scripts/chapter5/plot_solutions_at_infinity.py`
+
+The generated figures are:
+
+- `figures/chapter5/solutions_at_infinity.png`
+- `figures/chapter5/asymptotic_behavior_at_infinity.png`
+- `figures/chapter5/wronskian_at_infinity.png`
+
+### Updated Wronskian visualization
+
+The third figure now contains two panels:
+
+1. **Signed Wronskian comparison:** compares the numerically computed Wronskian
+   \[
+   W_{\mathrm{num}}(z)=y_1(z)y_2'(z)-y_1'(z)y_2(z)
+   \]
+   with the theoretical expression
+   \[
+   W(z)=-\frac{1}{z^4}.
+   \]
+
+2. **Absolute numerical error:** displays
+   \[
+   E(z)=|W_{\mathrm{num}}(z)-W(z)|.
+   \]
+
+The double-precision graphical verification gives:
+
+- Maximum absolute error: \(2.220446\times10^{-16}\).
+- Mean absolute error: \(1.997469\times10^{-18}\).
+
+The numerical and graphical results provide independent computational support for the analytical derivation. They do not replace the exact symbolic proof of the Wronskian identity and linear independence.
+
+## 9. Final status
+
+The symbolic verification of the two solutions at infinity is complete.
+
+- Exact ODE residuals: PASS.
+- Exact Wronskian identity: PASS.
+- Linear independence on \(z>1\): established.
+- High-precision numerical verification: completed.
+- Graphical investigation: completed.
+
+**The symbolic verification report is complete and consistent with the Chapter 5 analytical and numerical documentation.**

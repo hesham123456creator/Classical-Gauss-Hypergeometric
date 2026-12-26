@@ -1,4 +1,3 @@
-
 # Chapter 5 — High-Precision Numerical Verification at Infinity
 
 ## 1. Objective
@@ -15,7 +14,7 @@ The differential equation is
 z(1-z)y''+4(1-z)y'-2y=0.
 \]
 
-The objective is to independently test both solutions and their Wronskian using arbitrary-precision numerical arithmetic.
+The objective is to test both solutions and their Wronskian using arbitrary-precision numerical arithmetic.
 
 ## 2. Analytical solutions
 
@@ -72,8 +71,10 @@ y_1y_2'-y_2y_1'.
 The expected identity is
 
 \[
-W(y_1,y_2)=-\frac1{z^4}.
+\boxed{W(y_1,y_2)=-\frac1{z^4}.}
 \]
+
+The derivatives in the high-precision verification script are evaluated using mpmath's arbitrary-precision numerical differentiation.
 
 ## 4. Test points
 
@@ -114,6 +115,8 @@ All three errors are substantially smaller than the prescribed tolerance \(10^{-
 
 The numerical calculations independently support the analytical and symbolic results.
 
+These computations are high-precision numerical checks, not rigorous interval-arithmetic certificates. The exact symbolic verification and analytical derivation provide the corresponding exact mathematical justification.
+
 ## 7. Reproducibility
 
 Script:
@@ -136,48 +139,27 @@ Final output:
 
 `OVERALL RESULT: PASS`
 
-## 8. Mathematical conclusion
+## 8. Graphical verification
 
-The two analytically derived solutions satisfy the differential equation to extremely high numerical precision.
+Three figures were generated using:
 
-The Wronskian identity
-
-\[
-W(y_1,y_2)=-\frac1{z^4}
-\]
-
-is also confirmed numerically.
-
-The agreement between the analytical derivation, exact symbolic verification, and high-precision numerical verification provides strong independent computational support for the fundamental system obtained at infinity.
-
-## 9. Next stage
-
-The next stage is graphical visualization of:
-
-1. The first solution \(y_1(z)\).
-2. The second solution \(y_2(z)\).
-3. The Wronskian and its theoretical value.
-4. The numerical Wronskian error.
-
-The figures will complement, not replace, the analytical proof.
-
-## 7. Graphical Verification
-
-Three figures were generated using the plotting script:
-
-` scripts/chapter5/plot_solutions_at_infinity.py `
+`scripts/chapter5/plot_solutions_at_infinity.py`
 
 ### Figure 1: Fundamental solutions
 
-File: `figures/chapter5/solutions_at_infinity.png`
+File:
 
-Displays the two linearly independent solutions on the real domain z > 1.
+`figures/chapter5/solutions_at_infinity.png`
+
+Displays the two linearly independent solutions on the real domain \(z>1\).
 
 ### Figure 2: Asymptotic behavior
 
-File: `figures/chapter5/asymptotic_behavior_at_infinity.png`
+File:
 
-Illustrates the limits:
+`figures/chapter5/asymptotic_behavior_at_infinity.png`
+
+Illustrates the limits
 
 \[
 \lim_{z\to\infty}z^2y_1(z)=1,
@@ -185,21 +167,35 @@ Illustrates the limits:
 \lim_{z\to\infty}zy_2(z)=-1.
 \]
 
-### Figure 3: Wronskian verification
+### Figure 3: Signed Wronskian and numerical error
 
-File: `figures/chapter5/wronskian_at_infinity.png`
+File:
 
-The derivatives were evaluated using their analytical formulas, and the Wronskian was computed numerically:
+`figures/chapter5/wronskian_at_infinity.png`
+
+The updated figure contains two panels.
+
+**Upper panel: Signed Wronskian comparison**
+
+Compares the numerically computed Wronskian
 
 \[
 W_{\mathrm{num}}(z)
-=y_1(z)y_2'(z)-y_1'(z)y_2(z).
+=y_1(z)y_2'(z)-y_1'(z)y_2(z)
 \]
 
-It was compared with the theoretical expression:
+with the theoretical expression
 
 \[
 W(z)=-\frac{1}{z^4}.
+\]
+
+**Lower panel: Absolute numerical error**
+
+Displays
+
+\[
+E(z)=|W_{\mathrm{num}}(z)-W(z)|.
 \]
 
 Double-precision numerical results:
@@ -209,4 +205,21 @@ Double-precision numerical results:
 
 These results demonstrate excellent floating-point agreement with the analytical Wronskian identity.
 
-**Important:** The graph provides numerical evidence; the exact symbolic derivation remains the mathematical proof of linear independence.
+The figures provide numerical evidence; the exact symbolic derivation remains the mathematical proof of linear independence.
+
+
+## 9. Final conclusion
+
+The two analytically derived solutions satisfy the differential equation to extremely high numerical precision.
+
+The Wronskian identity
+
+\[
+\boxed{W(y_1,y_2)=-\frac1{z^4}}
+\]
+
+is also confirmed numerically.
+
+The agreement between the analytical derivation, exact symbolic verification, and high-precision numerical verification provides strong independent computational support for the fundamental system obtained at infinity.
+
+**The high-precision numerical verification and graphical investigation for Chapter 5 are completed.**
