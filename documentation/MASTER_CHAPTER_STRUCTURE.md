@@ -30,10 +30,10 @@ chapter has been fully developed or audited.
 
 | Chapter | Subject | Status |
 |---|---|---|
-| 1 | Gamma and Beta Functions | To audit |
-| 2 | Gauss Hypergeometric Series and Convergence | To audit |
-| 3 | Special Cases and Euler Integral | To audit |
-| 4 | Pfaff's and Euler's Transformations | To audit |
+| 1 | Gamma and Beta Functions | Completed |
+| 2 | Gauss Hypergeometric Series and Convergence | Completed |
+| 3 | Special Cases and Euler Integral | Completed |
+| 4 | Pfaff's and Euler's Transformations | Completed |
 | 5 | Frobenius Solutions at Infinity | Completed |
 | 6 | Gauss Hypergeometric Differential Equation | Completed |
 | 7 | Singular Points and Local Exponents | To audit |
@@ -49,25 +49,25 @@ chapter has been fully developed or audited.
 ## Chapter Details and Existing Materials
 
 ### Chapter 1 — Gamma and Beta Functions
-**Status: To audit**
+**Status: Completed**
 
 Review the definitions, fundamental identities, recurrence relations,
 Beta-Gamma relation, and relevant assumptions.
 
 ### Chapter 2 — Gauss Hypergeometric Series and Convergence
-**Status: To audit**
+**Status: Completed**
 
 Review the defining series, coefficient recurrence, convergence radius,
 boundary behaviour, and parameter restrictions.
 
 ### Chapter 3 — Special Cases and Euler Integral
-**Status: To audit**
+**Status: Completed**
 
 Review elementary and special cases, Euler's integral representation,
 and the conditions under which the integral is valid.
 
 ### Chapter 4 — Pfaff's and Euler's Transformations
-**Status: To audit**
+**Status: Completed**
 
 Existing materials include:
 

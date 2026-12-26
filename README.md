@@ -1,62 +1,84 @@
 # Classical Gauss Hypergeometric Function
 
-## Project Scope
+## 1. Project Scope
 
 A systematic mathematical study of the classical Gauss hypergeometric function
+
 \[
 {}_2F_1(a,b;c;z).
 \]
 
-This project focuses first on the classical theory. Generalizations, including
-the \(k\)-hypergeometric function, will be considered only after establishing
-the classical foundations.
+The project develops the classical theory through analytical derivations, mathematical proofs, high-precision numerical verification, and graphical investigations.
 
-## Research Roadmap
+Generalizations, including the \(k\)-hypergeometric function, will be considered only after establishing the classical foundations.
 
-1. Gamma and Beta functions.
-2. Definition and convergence of the Gauss hypergeometric series.
-3. Special cases and elementary representations.
-4. Euler's integral representation.
-5. Pfaff's and Euler's transformations.
-6. Hypergeometric differential equation.
-7. Analytic continuation and singular points.
-8. Applications, inequalities, and further research.
+## 2. Research Objectives
 
-## Methodology
+1. Establish the fundamental theory of the Gauss hypergeometric function.
+2. Study its defining series, convergence, integral representations, and transformations.
+3. Investigate its differential equation and local solutions at the singular points \(0\), \(1\), and \(\infty\).
+4. Develop connection formulas and Kummer's 24 solutions.
+5. Study analytic continuation, monodromy, irregular singularities, and confluent limits.
+6. Explore applications, inequalities, and potential original research directions.
 
-- Derive mathematical identities analytically.
-- Verify suitable results using high-precision numerical computation.
-- Include relevant graphs and visualizations.
-- Document assumptions, parameter restrictions, and proofs.
-- Distinguish established results from original derivations.
+## 3. Master Chapter Structure
 
-## References
+The project is organized into thirteen chapters. The detailed chapter descriptions, existing materials, status definitions, and maintenance rules are maintained in:
 
-1. NIST Digital Library of Mathematical Functions, Chapter 15:
-   https://dlmf.nist.gov/15
-2. Andrews, G. E., Askey, R., and Roy, R. (1999).
-   *Special Functions*. Cambridge University Press.
-3. Erdélyi, A. et al. (1953).
-   *Higher Transcendental Functions*, Vol. I. McGraw-Hill.
-4. Temme, N. M. (1996).
-   *Special Functions: An Introduction to the Classical Functions of Mathematical Physics*. Wiley.
-5. Abramowitz, M. and Stegun, I. A. (1964).
-   *Handbook of Mathematical Functions*. National Bureau of Standards.
+**[Master Chapter Structure](documentation/MASTER_CHAPTER_STRUCTURE.md)**
 
-The NIST DLMF is the principal reference for this project.
+| Chapter | Subject | Status |
+|---|---|---|
+| 1 | Gamma and Beta Functions | Completed |
+| 2 | Gauss Hypergeometric Series and Convergence | Completed |
+| 3 | Special Cases and Euler Integral | Completed |
+| 4 | Pfaff's and Euler's Transformations | Completed |
+| 5 | Frobenius Solutions at Infinity | Completed |
+| 6 | Gauss Hypergeometric Differential Equation | Completed |
+| 7 | Singular Points and Local Exponents | To audit |
+| 8 | Frobenius Solutions at Zero and One | In progress |
+| 9 | Connection Formulas | Planned |
+| 10 | Kummer's 24 Solutions | Planned |
+| 11 | Analytic Continuation and Monodromy | In progress |
+| 12 | Irregular Singularities and Confluent Limits | Planned |
+| 13 | Applications, Inequalities and Further Research | Planned |
 
-## Project Status
+## 4. Methodology and Mathematical Standards
 
-### Completed Foundations
+Every substantial result should include, as appropriate:
 
-- Gamma function recurrence.
-- Beta-Gamma relationship.
-- Gauss hypergeometric series.
-- Euler's integral representation.
-- Basic special cases.
-- Pfaff's transformation.
+- A complete analytical derivation or proof.
+- Explicit assumptions and parameter restrictions.
+- High-precision numerical verification.
+- Graphs and visualizations supporting the mathematical results.
+- Documentation of computational methods and conclusions.
+- A distinction between established results and original derivations.
 
-### Completed Transformation: Euler's Transformation
+Numerical agreement is supporting evidence; it is not a substitute for analytical proof or rigorous certification when required.
+
+## 5. Completed Mathematical Work
+
+### Chapter 1 — Gamma and Beta Functions
+
+The foundational study includes the Gamma and Beta functions, their definitions, recurrence relations, fundamental identities, and the Beta-Gamma relationship.
+
+**Status: Completed.**
+
+### Chapter 2 — Gauss Hypergeometric Series and Convergence
+
+The study includes the defining hypergeometric series, coefficient recurrence, convergence properties, and relevant parameter restrictions.
+
+**Status: Completed.**
+
+### Chapter 3 — Special Cases and Euler Integral
+
+The study includes elementary and special cases of the Gauss hypergeometric function and Euler's integral representation, together with the relevant conditions of validity.
+
+**Status: Completed.**
+
+### Chapter 4 — Pfaff's and Euler's Transformations
+
+The Euler transformation is
 
 \[
 {}_2F_1(a,b;c;z)
@@ -65,13 +87,98 @@ The NIST DLMF is the principal reference for this project.
 {}_2F_1(c-a,c-b;c;z).
 \]
 
-- Analytical proof using Euler's integral representation.
-- 80-digit numerical verification.
-- Graphical verification over \(0\leq z\leq0.9\).
-- Numerical residual:
-  \(1.26506375318766\times10^{-80}\).
+Completed work includes:
 
-### Completed Topic: Gauss Hypergeometric Differential Equation
+- Analytical proof using Euler's integral representation.
+- Numerical verification with 80 decimal digits of precision.
+- Graphical verification over \(0\leq z\leq0.9\).
+- Maximum numerical residual:
+
+\[
+1.26506375318766\times10^{-80}.
+\]
+
+The two Pfaff transformations have also been studied:
+
+\[
+{}_2F_1(a,b;c;z)
+=
+(1-z)^{-a}
+{}_2F_1\left(a,c-b;c;\frac{z}{z-1}\right),
+\]
+
+and
+
+\[
+{}_2F_1(a,b;c;z)
+=
+(1-z)^{-b}
+{}_2F_1\left(c-a,b;c;\frac{z}{z-1}\right).
+\]
+
+The work includes analytical derivations, numerical verification, and a worked example with
+
+\[
+a=1,\quad b=2,\quad c=4,\quad z=\frac12.
+\]
+
+Convergence of the transformed series and the role of analytic continuation are distinguished in the example.
+
+**Status: Completed.**
+
+### Chapter 5 — Frobenius Solutions at Infinity
+
+For the parameter values \(a=1,\ b=2,\ c=4\), the transformed equation under \(w=1/z\) is
+
+\[
+w^2(w-1)Y''
++2w(1-w)Y'-2Y=0.
+\]
+
+The indicial roots are \(1\) and \(2\). Their integer difference leads to a resonance obstruction in the smaller-root recurrence, requiring a logarithmic second solution.
+
+The two independent solutions are
+
+\[
+y_1(z)=\frac{z-1}{z^3},
+\]
+
+and, for real \(z>1\),
+
+\[
+y_2(z)
+=
+-\frac1z+\frac2{z^2}
+-\frac{2(z-1)}{z^3}\ln(z-1).
+\]
+
+Their Wronskian is
+
+\[
+W(y_1,y_2)(z)=-\frac1{z^4}.
+\]
+
+Completed work includes:
+
+- Transformation of the differential equation using \(w=1/z\).
+- Indicial equation and Frobenius recurrence.
+- Identification of resonance.
+- Construction of the logarithmic solution by reduction of order.
+- Analytical Wronskian calculation.
+- Asymptotic analysis at infinity.
+- Exact symbolic verification.
+- High-precision numerical verification with 100 decimal digits.
+- Three graphical investigations of the solutions, asymptotic behaviour, and Wronskian.
+
+Detailed documentation:
+
+- [Complete Chapter 5 Report](documentation/chapter5/chapter5_complete_report.md)
+- [Symbolic Verification](documentation/chapter5/second_solution_symbolic_verification.md)
+- [High-Precision Verification](documentation/chapter5/second_solution_high_precision_verification.md)
+
+**Status: Completed.**
+
+### Chapter 6 — Gauss Hypergeometric Differential Equation
 
 The function
 
@@ -86,69 +193,46 @@ z(1-z)y''(z)
 +[c-(a+b+1)z]y'(z)-aby(z)=0.
 \]
 
-- Analytical proof using the power-series coefficient recurrence.
+Completed work includes:
+
+- Analytical derivation using the power-series coefficient recurrence.
+- Explicit discussion of parameter restrictions.
 - High-precision numerical verification with 80 decimal digits.
 - Five test points for \(a=1,\ b=2,\ c=4\).
 - Maximum residual in the independent series-based verification:
-  approximately \(6.0408\times10^{-75}\).
-- Graphical verification of the function, its first two derivatives,
-  and the differential-equation residual.
-- Maximum plotted residual:
-  \(8.43375835458\times10^{-81}\).
-- Both numerical checks satisfy the prescribed tolerance.
-
-### Completed Topic: Frobenius Solutions and the Wronskian
-
-For the parameter values \(a=1,\ b=2,\ c=4\), the differential equation becomes
 
 \[
-z(1-z)y''+4(1-z)y'-2y=0.
+6.0408\times10^{-75}.
 \]
 
-- Classified the singular points \(z=0,1,\infty\) as regular singular points.
-- Derived the indicial equation at \(z=0\), obtaining the roots \(r=0,-3\).
-- Derived the Frobenius recurrence relation.
-- Constructed two linearly independent solutions:
+- Graphical verification of the function, its first two derivatives, and the differential-equation residual.
+- Maximum plotted residual:
+
+\[
+8.43375835458\times10^{-81}.
+\]
+
+**Status: Completed.**
+
+## 6. Additional Work in Progress
+
+### Chapter 8 — Frobenius Solutions at Zero and One
+
+For \(a=1,\ b=2,\ c=4\), the project has investigated the solutions
 
 \[
 y_1(z)={}_2F_1(1,2;4;z),
 \qquad
-y_2(z)=\frac{1-z}{z^3}.
+y_2(z)=\frac{1-z}{z^3},
 \]
 
-- Verified the second solution directly by substitution.
-- Derived the Wronskian analytically using Abel's identity:
+with Wronskian
 
 \[
 W(y_1,y_2)(z)=-\frac{3}{z^4}.
 \]
 
-- Established the general solution:
-
-\[
-y(z)=C_1{}_2F_1(1,2;4;z)
-+C_2\frac{1-z}{z^3}.
-\]
-
-**Numerical verification:**
-
-- Used mpmath with 80 decimal digits of precision.
-- Tested both differential-equation residuals at nine points in \(0.1\leq z\leq0.9\).
-- Maximum residual for \(y_1\):
-  \(8.4337583545844185795\times10^{-81}\).
-- Maximum residual for \(y_2\):
-  \(1.4033773902028472516\times10^{-76}\).
-- Maximum Wronskian error:
-  \(2.1590421387736111563\times10^{-78}\).
-- All numerical checks passed the prescribed tolerance of \(10^{-70}\).
-- Generated three figures showing the independent solutions, the Wronskian comparison, and the Wronskian error.
-
-Detailed derivations and verification results are available in:
-`documentation/frobenius_solutions_verification.md`.
-
-### Completed Topic: Analytic Continuation and Local Behavior near \(z=1\)
-
-For \(a=1,\ b=2,\ c=4\), derived the exact representation
+Local behaviour near \(z=1\) has also been studied through the exact representation
 
 \[
 {}_2F_1(1,2;4;z)
@@ -158,17 +242,13 @@ For \(a=1,\ b=2,\ c=4\), derived the exact representation
 \qquad 0<z<1.
 \]
 
-- Introduced \(x=1-z\) and transformed the differential equation.
-- Derived the indicial equation at \(z=1\), with roots \(r=0,1\).
-- Identified the resonance and the necessity of a logarithmic local solution.
-- Derived the exact representation independently using Euler's integral.
-- Established the finite limiting value:
+In particular,
 
 \[
 \lim_{z\to1^-}{}_2F_1(1,2;4;z)=3.
 \]
 
-- Derived the derivative asymptotic expansion:
+The derivative asymptotic expansion is
 
 \[
 F'(1-x)
@@ -177,29 +257,62 @@ F'(1-x)
 +O(x^2|\ln x|).
 \]
 
-- Established that \(F'(z)\to+\infty\) as \(z\to1^-\).
-- Derived and numerically investigated the corrected asymptotic limit:
+The particular examples have been investigated analytically and numerically. The general Frobenius theory at zero and one remains in progress.
 
-\[
-\lim_{x\to0^+}
-\left[
-\frac{F'(1-x)+6\ln x+15}{x\ln x}
-+\frac{48}{\ln x}
-\right]=-36.
-\]
+Documentation:
 
-**Numerical verification:**
+- [Frobenius Solutions Verification](documentation/frobenius_solutions_verification.md)
 
-- Used mpmath with 100 decimal digits of precision.
-- Verified the exact representation with maximum absolute error approximately \(2.8575\times10^{-101}\).
-- Verified the differential equation with maximum residual approximately \(2.4746\times10^{-98}\).
-- Confirmed the derivative asymptotic behavior and corrected limit numerically.
-- Generated two figures illustrating the local behavior and sharp derivative asymptotic limit.
+**Status: In progress.**
 
-Detailed derivations and verification results are available in:
+### Chapter 11 — Analytic Continuation and Monodromy
 
-`documentation/analytic_continuation_verification.md`.
+The existing work studies an exact representation and logarithmic behaviour near \(z=1\) for a particular parameter choice.
 
-### Next Topic
+The general theory of analytic continuation, branch structure, connection behaviour, and monodromy remains to be developed.
 
-Further study of analytic continuation, connection formulas, and local behavior near the other singular points of the Gauss hypergeometric equation.
+Documentation:
+
+- [Analytic Continuation Verification](documentation/analytic_continuation_verification.md)
+
+**Status: In progress.**
+
+## 7. Current Research Priorities
+
+The next major stages are:
+
+1. Audit the classification of the singular points and their local exponents.
+2. Complete the general Frobenius theory at \(z=0\) and \(z=1\).
+3. Derive and verify connection formulas between local solution bases.
+4. Develop Kummer's 24 solutions, their transformations, and parameter restrictions.
+5. Investigate irregular singularities and confluent limits.
+6. Develop Thomé expansions and WKB-type asymptotic methods.
+7. Explore applications, inequalities, and potential original research contributions.
+
+Connection formulas, Kummer's 24 solutions, and irregular-singularity analysis are planned research topics, not completed results.
+
+## 8. Principal References
+
+1. NIST Digital Library of Mathematical Functions, Chapter 15:
+   https://dlmf.nist.gov/15
+2. Andrews, G. E., Askey, R., and Roy, R. (1999). *Special Functions*. Cambridge University Press.
+3. Erdélyi, A. et al. (1953). *Higher Transcendental Functions*, Vol. I. McGraw-Hill.
+4. Temme, N. M. (1996). *Special Functions: An Introduction to the Classical Functions of Mathematical Physics*. Wiley.
+5. Abramowitz, M. and Stegun, I. A. (1964). *Handbook of Mathematical Functions*. National Bureau of Standards.
+
+The NIST Digital Library of Mathematical Functions is the principal reference for this project.
+
+## 9. Project Organization and Maintenance
+
+- `theory/` — mathematical theory and derivations.
+- `proofs/` — analytical proofs.
+- `scripts/` — numerical verification and plotting scripts.
+- `figures/` — generated mathematical visualizations.
+- `documentation/` — verification reports and project organization.
+- `documentation/MASTER_CHAPTER_STRUCTURE.md` — authoritative thirteen-chapter index and status record.
+
+The README provides the project overview and research roadmap. The master chapter structure provides the detailed organizational index.
+
+Chapter statuses are updated only after reviewing the relevant mathematical work and supporting documentation.
+
+The classical Gauss hypergeometric project remains separate from generalized and \(k\)-special-functions projects.
