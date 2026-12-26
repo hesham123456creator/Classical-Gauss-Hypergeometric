@@ -175,6 +175,29 @@ Equivalently,
 
 This is the exact expression used in the numerical verification.
 
+### Principal branch and analytic continuation
+
+For complex \(z\), interpret the logarithm as the principal logarithm
+\(\Log(1-z)\). The expression
+
+\[
+F(z)=
+\frac{3(2-z)}{z^2}
++\frac{6(1-z)}{z^3}\Log(1-z)
+\]
+
+is the analytic continuation of \({}_2F_1(1,2;4;z)\) to the cut plane
+
+\[
+\mathbb C\setminus[1,\infty).
+\]
+
+The apparent singularity at \(z=0\) is removable, and the continued
+function satisfies \(F(0)=1\). The point \(z=1\) is a branch point:
+although \(F(z)\to3\) as \(z\to1^{-}\), its derivative has a
+logarithmic singularity there.
+
+
 ---
 
 ## 5. Local expansion near \(z=1\)
@@ -275,10 +298,21 @@ Thus the function has a finite limit at \(z=1\), while its first derivative is u
 The expansion implies
 
 \[
+\boxed{
 \frac{F'(1-x)+6\ln x+15}{x\ln x}
 =
--36-\frac{48}{\ln x}
-+O\left(\frac{x}{|\ln x|}\right).
+-36-\frac{48}{\ln x}+O(x).
+}
+\]
+
+Consequently,
+
+\[
+\boxed{
+\frac{F'(1-x)+6\ln x+15}{x\ln x}
++\frac{48}{\ln x}
+=-36+O(x).
+}
 \]
 
 Hence the corrected limit is
@@ -427,4 +461,4 @@ These results complete the analytical and numerical investigation of the local b
 
 **Numerical precision:** 100 decimal digits
 
-**Status:** Analytical derivations and numerical verification completed; documentation and Git integration pending.
+**Status:** Analytical derivations, high-precision numerical verification, and documentation completed; Git integration pending.
