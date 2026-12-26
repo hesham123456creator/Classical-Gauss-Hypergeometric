@@ -51,7 +51,9 @@ and
 (c)_{n+1}=(c+n)(c)_n.
 \]
 
-Therefore,
+Since \(c\) is not a nonpositive integer, \(c+n\neq 0\)
+for every nonnegative integer \(n\). Thus the coefficient ratio
+is well-defined, and
 
 \[
 A_{n+1}
@@ -225,7 +227,12 @@ The differential equation has regular singular points at
 z=0,\qquad z=1,\qquad z=\infty.
 \]
 
-The equation can be studied beyond the unit disk through analytic continuation, subject to the relevant branch choices and singularities.
+The power-series argument above establishes the differential
+equation in the disk \(|z|<1\).
+
+Solutions can be analytically continued along paths avoiding the
+singular points. This extends their study beyond the original disk
+of convergence, with appropriate branch choices.
 
 ## 8. Conclusion
 
