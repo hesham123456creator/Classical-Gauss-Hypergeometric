@@ -186,7 +186,7 @@ The function
 y(z)={}_2F_1(a,b;c;z)
 \]
 
-satisfies
+satisfies the Gauss hypergeometric differential equation
 
 \[
 z(1-z)y''(z)
@@ -198,19 +198,26 @@ Completed work includes:
 - Analytical derivation using the power-series coefficient recurrence.
 - Explicit discussion of parameter restrictions.
 - High-precision numerical verification with 80 decimal digits.
-- Five test points for \(a=1,\ b=2,\ c=4\).
+- Six test points, including the origin, for \(a=1,\ b=2,\ c=4\):
+  \[
+  z=0,\ 0.1,\ 0.25,\ 0.5,\ 0.75,\ 0.9.
+  \]
+- Exact evaluation at the origin:
+  \[
+  y(0)=1,\qquad y'(0)=\frac12,\qquad y''(0)=\frac35,
+  \]
+  with zero differential-equation residual.
 - Maximum residual in the independent series-based verification:
-
-\[
-6.0408\times10^{-75}.
-\]
-
+  \[
+  5.90363084821\times10^{-80}.
+  \]
 - Graphical verification of the function, its first two derivatives, and the differential-equation residual.
-- Maximum plotted residual:
+- Maximum residual in the independent graphical verification using `mp.hyp2f1`:
+  \[
+  8.43375835458\times10^{-81}.
+  \]
 
-\[
-8.43375835458\times10^{-81}.
-\]
+The numerical verification and graphical calculation are independent computational checks. Their results support the analytical derivation but do not replace a rigorous proof or certified numerical error bounds.
 
 **Status: Completed.**
 
