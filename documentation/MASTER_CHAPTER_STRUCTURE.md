@@ -36,7 +36,7 @@ chapter has been fully developed or audited.
 | 4 | Pfaff's and Euler's Transformations | Completed |
 | 5 | Frobenius Solutions at Infinity | Completed |
 | 6 | Gauss Hypergeometric Differential Equation | Completed |
-| 7 | Singular Points and Local Exponents | To audit |
+| 7 | Singular Points and Local Exponents | Completed |
 | 8 | Frobenius Solutions at Zero and One | In progress |
 | 9 | Connection Formulas | Planned |
 | 10 | Kummer's 24 Solutions | Planned |
@@ -113,7 +113,7 @@ documented. The proof was clarified to distinguish the initial
 power-series disk from analytic continuation.
 
 ### Chapter 7 — Singular Points and Local Exponents
-**Status: To audit**
+**Status: Completed**
 
 Systematically classify the singular points \(0\), \(1\), and
 \(\infty\), derive their local exponents, and establish the
