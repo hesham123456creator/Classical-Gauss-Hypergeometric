@@ -449,7 +449,7 @@ Wronskian identities. The general results in this section follow
 from the analytical Frobenius substitutions and Abel's identity.
 
 
-## 7.8.8 Exceptional parameters: termination and compatibility
+## 7.8.7 Exceptional parameters: termination and compatibility
 
 We now combine the termination conditions for the explicitly
 representable hypergeometric branches with the compatibility
@@ -622,7 +622,7 @@ selected instances of this classification; the general
 conditions follow from the analytical recurrences and
 Wronskian arguments above.
 
-## 7.8.9 Conclusion
+## 7.8.8 Conclusion
 
 The Frobenius analysis at \(z=0\) and \(z=1\) gives the local
 exponents and coefficient recurrences for the Gauss hypergeometric
