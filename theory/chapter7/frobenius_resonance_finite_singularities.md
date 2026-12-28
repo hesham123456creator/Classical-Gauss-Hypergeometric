@@ -448,7 +448,181 @@ are not independent derivations of the general recurrences or of the
 Wronskian identities. The general results in this section follow
 from the analytical Frobenius substitutions and Abel's identity.
 
-## 7.8.7 Conclusion
+
+## 7.8.8 Exceptional parameters: termination and compatibility
+
+We now combine the termination conditions for the explicitly
+representable hypergeometric branches with the compatibility
+conditions derived in Sections 7.8.2 and 7.8.4.
+
+Write
+\[
+\mathbb Z_{\leq 0}=\{0,-1,-2,\ldots\}.
+\]
+A hypergeometric series with an admissible lower parameter
+terminates precisely when at least one of its upper parameters
+belongs to \(\mathbb Z_{\leq 0}\).
+
+### Classification theorem
+
+For the resonant cases at the finite singular points, the
+termination and compatibility conditions are as follows.
+
+| Case | Branch that may terminate | Termination condition | Compatibility condition for the other branch |
+|---|---|---|---|
+| \(z=0,\ c=m\geq2\) | Exponent \(0\) | \(a\) or \(b\in\mathbb Z_{\leq0}\) | \(a\) or \(b\in\{1,\ldots,m-1\}\) |
+| \(z=0,\ c=1-m,\ m\geq1\) | Exponent \(m\) | \(a\) or \(b\in\mathbb Z_{\leq-m}\) | \(a\) or \(b\in\{1-m,\ldots,0\}\) |
+| \(z=0,\ c=1\) | Exponent \(0\) | \(a\) or \(b\in\mathbb Z_{\leq0}\) | Never: the second solution is logarithmic |
+| \(z=1,\ d=m\geq1\) | Exponent \(m\) | \(a\) or \(b\in\mathbb Z_{\leq-m}\) | \(a\) or \(b\in\{1-m,\ldots,0\}\) |
+| \(z=1,\ d=0\) | Exponent \(0\) | \(a\) or \(b\in\mathbb Z_{\leq0}\) | Never: the second solution is logarithmic |
+| \(z=1,\ d=-m,\ m\geq1\) | Exponent \(0\) | \(a\) or \(b\in\mathbb Z_{\leq0}\) | \(a\) or \(b\in\{1,\ldots,m\}\) |
+
+Here \(d=c-a-b\). The table lists the termination condition
+for the indicated branch and, independently, the compatibility
+condition for the other branch.
+
+### Proof of the termination conditions
+
+At \(z=0\), when \(c=m\geq2\), the exponent-zero solution is
+\[
+{}_2F_1(a,b;m;z).
+\]
+Its lower parameter is a positive integer, so it terminates
+exactly when \(a\) or \(b\) belongs to \(\mathbb Z_{\leq0}\).
+
+When \(c=1-m\), the larger-exponent solution is
+\[
+z^m{}_2F_1(a+m,b+m;m+1;z).
+\]
+Its lower parameter is positive. It terminates exactly when
+\(a+m\) or \(b+m\) belongs to \(\mathbb Z_{\leq0}\), equivalently
+when \(a\) or \(b\) belongs to \(\mathbb Z_{\leq-m}\).
+
+For \(c=1\), the exponent-zero solution is
+\[
+{}_2F_1(a,b;1;z),
+\]
+which terminates exactly when \(a\) or \(b\) belongs to
+\(\mathbb Z_{\leq0}\).
+
+At \(z=1\), use \(x=1-z\). If \(d=m\geq1\), the
+larger-exponent solution is
+\[
+x^m{}_2F_1(a+m,b+m;m+1;x),
+\]
+and its termination condition is again
+\(a\) or \(b\in\mathbb Z_{\leq-m}\).
+
+If \(d=0\), the exponent-zero solution is
+\[
+{}_2F_1(a,b;1;x),
+\]
+which terminates exactly when \(a\) or \(b\) belongs to
+\(\mathbb Z_{\leq0}\).
+
+Finally, if \(d=-m\leq-1\), the exponent-zero solution is
+\[
+{}_2F_1(a,b;m+1;x),
+\]
+which terminates exactly when \(a\) or \(b\) belongs to
+\(\mathbb Z_{\leq0}\).
+
+All the lower parameters in these displayed terminating
+representations are positive integers. In contrast, the
+formal hypergeometric expressions for certain smaller-exponent
+branches have nonpositive integer lower parameters and must
+not be treated as ordinary defining series. Their construction
+is governed by the Frobenius recurrences.
+
+### Proof of the compatibility conditions and finite solutions
+
+The compatibility conditions are precisely those obtained from
+the critical-index recurrences in Sections 7.8.2 and 7.8.4:
+
+- For \(c=m\geq2\), compatibility is equivalent to
+  \[
+  (1-a)_{m-1}(1-b)_{m-1}=0.
+  \]
+  If it holds, choose the free coefficient \(A_{m-1}=0\).
+  The subsequent recurrence then gives zero coefficients.
+  The smaller-exponent solution is a finite Laurent polynomial
+  of the form
+  \[
+  z^{1-m}\sum_{n=0}^{m-2}A_nz^n.
+  \]
+
+- For \(c=1-m\), compatibility is equivalent to
+  \[
+  (a)_m(b)_m=0.
+  \]
+  Choosing \(A_m=0\) makes all subsequent coefficients zero.
+  The exponent-zero solution obtained from this recurrence is
+  a polynomial of degree at most \(m-1\).
+
+- For \(c=1\), the repeated-root Wronskian calculation in
+  Section 7.8.2 gives a reduction-of-order integrand
+  \(K/z+O(1)\), with \(K\ne0\). Thus the second independent
+  solution necessarily contains a logarithm, even when the
+  first solution terminates.
+
+- For \(d=m\geq1\), compatibility is equivalent to
+  \[
+  (a)_m(b)_m=0.
+  \]
+  Choosing the free coefficient \(A_m=0\) gives a polynomial
+  solution of degree at most \(m-1\) for the exponent-zero branch.
+
+- For \(d=0\), the Wronskian calculation in Section 7.8.4
+  gives a reduction-of-order integrand \(K/x+O(1)\).
+  The second independent solution therefore necessarily
+  contains a logarithm.
+
+- For \(d=-m\leq-1\), compatibility is equivalent to
+  \[
+  (a-m)_m(b-m)_m=0.
+  \]
+  Choosing \(A_m=0\) gives a finite Laurent-polynomial
+  solution of the form
+  \[
+  x^{-m}\sum_{n=0}^{m-2}B_nx^n
+  \]
+  when \(m\geq2\). For \(m=1\), the corresponding solution
+  is proportional to \(x^{-1}\).
+
+If the relevant compatibility condition fails, the smaller-
+exponent recurrence is obstructed at its critical index, and
+the second independent solution requires a logarithmic
+contribution.
+
+This proves the classification. \(\square\)
+
+### Independence of termination and compatibility
+
+The termination condition for one branch and the compatibility
+condition for the other are independent. They may both hold,
+with different parameters satisfying the two conditions.
+
+For example, take \(m=3\):
+
+| Case | Parameters \((a,b)\) | Termination | Compatibility |
+|---|---|---|---|
+| I | \((-2,2)\) | \(a=-2\) | \(b=2\) |
+| II | \((-3,-1)\) | \(a=-3\) | \(b=-1\) |
+| IV-A | \((-3,-1)\) | \(a=-3\) | \(b=-1\) |
+| IV-C | \((-2,2)\) | \(a=-2\) | \(b=2\) |
+
+Thus, a polynomial branch does not prevent the other branch
+from being log-free when its compatibility condition is
+satisfied. Conversely, in the repeated-root cases, termination
+of the first solution does not remove the logarithm from the
+second solution.
+
+The computational checks reported in Section 7.8.6 support
+selected instances of this classification; the general
+conditions follow from the analytical recurrences and
+Wronskian arguments above.
+
+## 7.8.9 Conclusion
 
 The Frobenius analysis at \(z=0\) and \(z=1\) gives the local
 exponents and coefficient recurrences for the Gauss hypergeometric

@@ -620,6 +620,12 @@ Such terminating solutions are important in the study of exceptional parameter v
 
 However, the existence of one polynomial solution does not automatically imply that the second independent solution is log-free. The second solution must be examined separately.
 
+A complete classification of termination and compatibility in the
+resonant cases at \(z=0\) and \(z=1\), including the conditions
+under which both properties hold simultaneously, is given in
+Section 7.8.8 of
+`frobenius_resonance_finite_singularities.md`.
+
 The differential equation itself may still be considered for parameter values at which the defining hypergeometric series is not admissible. The restriction on \(c\) stated above concerns the standard defining series, not the existence of the differential equation as a formal differential equation.
 
 ---
