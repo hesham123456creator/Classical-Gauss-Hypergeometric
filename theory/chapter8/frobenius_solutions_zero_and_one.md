@@ -142,7 +142,7 @@ Hence the first solution is
 
 \[
 \boxed{
-y_1(z)=
+y_{0,1}(z)=
 \sum_{n=0}^{\infty}
 \frac{6}{(n+2)(n+3)}z^n
 ={}_2F_1(1,2;4;z),
@@ -187,13 +187,13 @@ Thus the compatibility condition is satisfied. We may choose
 Taking \(A_0=1\), the resulting Frobenius solution is
 
 \[
-y_2(z)=z^{-3}(1-z).
+y_{0,2}(z)=z^{-3}(1-z).
 \]
 
 Therefore,
 
 \[
-\boxed{y_2(z)=\frac{1-z}{z^3}}.
+\boxed{y_{0,2}(z)=\frac{1-z}{z^3}}.
 \]
 
 The resonance at \(z=0\) is compatible: two independent
@@ -201,29 +201,43 @@ logarithm-free Frobenius solutions exist.
 
 ### 2.5 General solution near \(z=0\)
 
-The two solutions are
+The two Frobenius solutions obtained above are
 
 \[
-y_1(z)={}_2F_1(1,2;4;z),
+y_{0,1}(z)={}_2F_1(1,2;4;z),
 \qquad
-y_2(z)=\frac{1-z}{z^3}.
+y_{0,2}(z)=\frac{1-z}{z^3}.
 \]
 
-Their linear independence will be established by computing
-their Wronskian in Section 2.6.
+Both functions satisfy the differential equation on the interval \(0<z<1\).
+
+In the next section, their linear independence will be established by computing their Wronskian. Consequently, they will form a fundamental system of solutions on this interval, and their linear combination will give the general solution of the differential equation.
+
 
 ### 2.6 Wronskian and linear independence at \(z=0\)
 
-The Wronskian of the two solutions is defined by
+The two Frobenius solutions obtained in the preceding sections are
 
 \[
-W(y_1,y_2)(z)=y_1(z)y_2'(z)-y_1'(z)y_2(z).
+y_{0,1}(z)={}_2F_1(1,2;4;z),
+\qquad
+y_{0,2}(z)=\frac{1-z}{z^3}.
+\]
+
+Their Wronskian is defined by
+
+\[
+W(y_{0,1},y_{0,2})(z)
+=
+y_{0,1}(z)y_{0,2}'(z)
+-y_{0,1}'(z)y_{0,2}(z).
 \]
 
 Dividing the differential equation by \(z(1-z)\), we obtain
 
 \[
-y''+\frac{4}{z}y'-\frac{2}{z(1-z)}y=0.
+y''+\frac{4}{z}y'
+-\frac{2}{z(1-z)}y=0.
 \]
 
 By Abel's identity,
@@ -240,39 +254,53 @@ W(z)=\frac{C}{z^4},
 
 where \(C\) is a constant.
 
-To determine \(C\), we use the leading terms of the two
-solutions near \(z=0\):
+To determine \(C\), we use the expansions of the two solutions near \(z=0\):
 
 \[
-y_1(z)=1+\frac12z+O(z^2),
+y_{0,1}(z)=1+\frac12z+O(z^2),
 \]
 
+and
+
 \[
-y_2(z)=z^{-3}-z^{-2}.
+y_{0,1}'(z)=\frac12+O(z).
+\]
+
+The second solution is explicitly
+
+\[
+y_{0,2}(z)=z^{-3}-z^{-2},
+\]
+
+so that
+
+\[
+y_{0,2}'(z)=-3z^{-4}+2z^{-3}.
 \]
 
 Consequently,
 
 \[
-y_2'(z)=-3z^{-4}+2z^{-3},
-\]
-
-and therefore
-
-\[
-\lim_{z\to0^+}z^4W(y_1,y_2)(z)=-3.
+\begin{aligned}
+\lim_{z\to0^+}z^4W(y_{0,1},y_{0,2})(z)
+&=
+\lim_{z\to0^+}z^4
+\left(y_{0,1}y_{0,2}'-y_{0,1}'y_{0,2}\right)\\
+&=-3.
+\end{aligned}
 \]
 
 It follows that
 
 \[
-\boxed{W(y_1,y_2)(z)=-\frac{3}{z^4}}.
+\boxed{
+W(y_{0,1},y_{0,2})(z)=-\frac{3}{z^4}.
+}
 \]
 
-Since this Wronskian is nonzero for \(0<z<1\), the two
-solutions are linearly independent on that interval.
+Since this Wronskian is nonzero for every \(z\in(0,1)\), the two solutions are linearly independent on that interval.
 
-Thus, the general solution on \(0<z<1\) is
+Thus, they form a fundamental system of solutions, and the general solution on \(0<z<1\) is
 
 \[
 \boxed{
@@ -280,6 +308,10 @@ y(z)=C_1\,{}_2F_1(1,2;4;z)
 +C_2\,\frac{1-z}{z^3}.
 }
 \]
+
+**Figure 8.1. Frobenius solutions near the regular singular point \(z=0\).**
+
+![Frobenius solutions at z=0](../../figures/chapter8/frobenius_solutions_at_zero.png)
 
 ## 3. Frobenius Framework at \(z=1\)
 
@@ -389,7 +421,7 @@ we obtain
 In the original variable \(z=1-x\), this solution is
 
 \[
-\boxed{y_1(z)=\frac{1-z}{z^3}}.
+\boxed{y_{1,1}(z)=\frac{1-z}{z^3}}.
 \]
 
 ### 3.5 The smaller root \(r=0\): incompatibility
@@ -524,6 +556,25 @@ u_2(x)=
 This construction establishes the logarithmic solution
 directly from the differential equation.
 
+**Figure 8.2. Frobenius solutions near the regular singular point \(z=1\).**
+
+![Frobenius solutions at z=1](../../figures/chapter8/frobenius_solutions_at_one.png)
+
+The figure compares the two local solutions in the variable
+\(x=1-z\). The first solution tends to zero as \(x\to0^+\),
+whereas the logarithmic solution approaches the finite value
+\(1\). This illustrates that the presence of a logarithmic
+term does not necessarily imply divergence at the singular point.
+
+**Figure 8.3. Behaviour of the logarithmic contribution near \(z=1\).**
+
+![Logarithmic contribution at z=1](../../figures/chapter8/logarithmic_contribution_at_one.png)
+
+The logarithmic contribution tends to zero as \(x\to0^+\),
+since \(x\ln x\to0\). Thus, despite the logarithmic factor,
+the complete second local solution has the finite limit
+\(\displaystyle \lim_{x\to0^+}u_2(x)=1\).
+
 ### 3.7 Wronskian and linear independence at \(z=1\)
 
 The two local solutions are
@@ -584,11 +635,11 @@ W_x(u_1,u_2)=-\frac{1}{(1-x)^4}.
 Returning to \(z=1-x\), the two solutions become
 
 \[
-\widetilde y_1(z)=\frac{1-z}{z^3},
+ y_{1,1}(z)=\frac{1-z}{z^3},
 \]
 
 \[
-\widetilde y_2(z)=\frac{2-z}{z^2}
+ y_{1,2}(z)=\frac{2-z}{z^2}
 +\frac{2(1-z)\ln(1-z)}{z^3}.
 \]
 
@@ -596,7 +647,7 @@ Because \(dx/dz=-1\), the Wronskian changes sign:
 
 \[
 \boxed{
-W_z(\widetilde y_1,\widetilde y_2)=\frac{1}{z^4}.
+W_z( y_{1,1}, y_{1,2})=\frac{1}{z^4}.
 }
 \]
 
@@ -608,7 +659,7 @@ be expressed as
 
 \[
 \boxed{
-y(z)=C_1\widetilde y_1(z)+C_2\widetilde y_2(z)
+y(z)=C_1 y_{1,1}(z)+C_2  y_{1,2}(z)
 }
 \]
 
@@ -630,7 +681,7 @@ the exact representation established in Chapter 4 is
 The logarithmic solution constructed in Section 3 is
 
 \[
-\widetilde y_2(z)=
+ y_{1,2}(z)=
 \frac{2-z}{z^2}
 +\frac{2(1-z)\ln(1-z)}{z^3}.
 \]
@@ -639,22 +690,24 @@ Comparison gives the identity
 
 \[
 \boxed{
-{}_2F_1(1,2;4;z)=3\widetilde y_2(z).
+{}_2F_1(1,2;4;z)=3y_{1,2}(z).
 }
 \]
 
 Thus, the Gauss hypergeometric function is proportional to
 the logarithmic Frobenius solution at \(z=1\).
 
+
 ### 4.2 Behaviour as \(z\to1^-\)
 
-Using \(x=1-z\), we have
+Using the local variable \(x=1-z\), the exact representation becomes
 
 \[
 {}_2F_1(1,2;4;1-x)
 =
 3\frac{1+x}{(1-x)^2}
-+\frac{6x\ln x}{(1-x)^3}.
++
+\frac{6x\ln x}{(1-x)^3}.
 \]
 
 Since
@@ -663,7 +716,7 @@ Since
 \lim_{x\to0^+}x\ln x=0,
 \]
 
-it follows that
+we immediately obtain
 
 \[
 \boxed{
@@ -671,10 +724,97 @@ it follows that
 }
 \]
 
-The logarithmic contribution is essential to the local
-solution, although it tends to zero as \(z\to1^-\).
+We now derive a more precise description of the behaviour near
+\(z=1\). Using the expansions
 
-The exact representation and its derivation are documented
-in Chapter 4; the purpose of this section is to connect
-that result with the independent Frobenius construction
-developed in the present chapter.
+\[
+\frac{1+x}{(1-x)^2}
+=
+1+3x+5x^2+O(x^3)
+\]
+
+and
+
+\[
+\frac{1}{(1-x)^3}
+=
+1+3x+O(x^2),
+\]
+
+we obtain
+
+\[
+{}_2F_1(1,2;4;1-x)
+=
+3+6x\ln x+9x
++O(x^2|\ln x|).
+\]
+
+Returning to the original variable \(z\), this gives
+
+\[
+\boxed{
+\begin{aligned}
+{}_2F_1(1,2;4;z)
+={}&3+6(1-z)\ln(1-z)\\
+&+9(1-z)
++O\!\left((1-z)^2|\ln(1-z)|\right).
+\end{aligned}
+}
+\]
+
+This expansion describes how the function approaches its finite
+limiting value.
+
+We also examine its derivative. Differentiating the exact
+representation with respect to \(x\), we obtain
+
+\[
+\frac{d}{dx}{}_2F_1(1,2;4;1-x)
+=
+6\ln x+15+o(1),
+\qquad x\to0^+.
+\]
+
+Since \(x=1-z\), the chain rule gives
+
+\[
+\frac{d}{dz}{}_2F_1(1,2;4;z)
+=
+-6\ln(1-z)-15+o(1).
+\]
+
+Consequently,
+
+\[
+\boxed{
+\lim_{z\to1^-}
+\frac{d}{dz}{}_2F_1(1,2;4;z)
+=+\infty.
+}
+\]
+
+Thus, the hypergeometric function approaches the finite value
+\(3\), while its derivative becomes unbounded as \(z\to1^-\).
+This illustrates an important feature of logarithmic behaviour
+at a regular singular point: the presence of a logarithmic term
+does not necessarily imply that the function itself diverges.
+
+
+### 4.3 Concluding Remarks
+
+This chapter has presented a detailed Frobenius analysis of the Gauss hypergeometric differential equation for the parameters \(a=1\), \(b=2\), and \(c=4\), with particular attention to the regular singular points \(z=0\) and \(z=1\).
+
+At \(z=0\), the indicial roots are \(r=0\) and \(r=-3\). Both roots lead to linearly independent solutions, and the general solution is expressed as a linear combination of the corresponding Frobenius solutions.
+
+At \(z=1\), the indicial roots are \(r=0\) and \(r=1\). The larger root produces an ordinary Frobenius solution, whereas the recurrence relation associated with the smaller root is incompatible. This incompatibility requires the construction of a logarithmic second solution.
+
+The resulting local solutions at \(z=1\) provide an explicit representation of the general solution. Moreover, comparison with the exact representation of the Gauss hypergeometric function establishes that
+
+\[
+{}_2F_1(1,2;4;z)=3y_{1,2}(z).
+\]
+
+Finally, the asymptotic analysis shows that the hypergeometric function approaches the finite value \(3\) as \(z\to1^-\), even though its derivative tends to \(+\infty\). This demonstrates how a logarithmic contribution can produce an unbounded derivative while the solution itself remains finite.
+
+The example therefore illustrates the principal features of Frobenius theory at regular singular points, including indicial roots, recurrence compatibility, logarithmic solutions, and the local behaviour of solutions near singularities.
